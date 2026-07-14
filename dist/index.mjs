@@ -5,7 +5,7 @@ import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
 import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
 import * as SelectPrimitive from '@radix-ui/react-select';
-import { ChevronDown, ChevronUp, Check, Circle, X, PanelLeft, ChevronRight, Search, Minus, Plus, Languages, JapaneseYen, Zap, ChefHat, Compass, MoreHorizontal, ChevronLeft, ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon, GripVertical, Loader2, CalendarIcon, Upload, FileVideo, TrendingUp, TrendingDown, ChevronsUpDown, LogOut, SearchIcon, ChevronsLeftIcon, ChevronsRightIcon, ArrowRight, AlertCircle, AlertTriangle, CheckCircle2, Info, AppWindow, CheckIcon, XIcon, ArrowRightIcon, ArrowDownIcon, TrendingUpIcon, TrendingDownIcon, MinusIcon } from 'lucide-react';
+import { ChevronDown, ChevronUp, Check, Circle, X, PanelLeft, ChevronRight, Search, Minus, Plus, Languages, PiggyBank, ChefHat, Compass, MoreHorizontal, ChevronLeft, ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon, GripVertical, Loader2, CalendarIcon, Upload, FileVideo, TrendingUp, TrendingDown, ChevronsUpDown, LogOut, SearchIcon, ChevronsLeftIcon, ChevronsRightIcon, ArrowRight, AlertCircle, AlertTriangle, CheckCircle2, Info, AppWindow, CheckIcon, XIcon, ArrowRightIcon, ArrowDownIcon, TrendingUpIcon, TrendingDownIcon, MinusIcon } from 'lucide-react';
 export { FileImage, FileVideo } from 'lucide-react';
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
@@ -7598,16 +7598,10 @@ var GO_APPS = [
     icon: Languages
   },
   {
-    name: "KenyakuGo",
+    name: "PiggyBank",
     url: "https://kenyaku-go.vercel.app",
-    color: "#047857",
-    icon: JapaneseYen
-  },
-  {
-    name: "TaskGo",
-    url: "https://taskgo-dun.vercel.app",
-    color: "#5E6AD2",
-    icon: Zap
+    color: "#BE5B85",
+    icon: PiggyBank
   },
   {
     name: "CookGo",
@@ -7664,30 +7658,26 @@ function AppSwitcher({
         ]
       }
     ) }),
-    /* @__PURE__ */ jsxs(
+    /* @__PURE__ */ jsx(
       DropdownMenuContent,
       {
         className: "w-[var(--radix-dropdown-menu-trigger-width)] min-w-52",
         align: "start",
         side: placement === "bottom" ? "bottom" : "top",
         sideOffset: 4,
-        children: [
-          /* @__PURE__ */ jsx(DropdownMenuLabel, { className: "text-xs text-muted-foreground", children: "Go\u30B7\u30EA\u30FC\u30BA" }),
-          /* @__PURE__ */ jsx(DropdownMenuSeparator, {}),
-          apps.map((app) => /* @__PURE__ */ jsxs(
-            DropdownMenuItem,
-            {
-              onSelect: () => handleSelect(app.url),
-              className: "gap-2",
-              children: [
-                /* @__PURE__ */ jsx(AppIcon, { icon: app.icon, color: app.color }),
-                /* @__PURE__ */ jsx("span", { className: "flex-1", children: app.name }),
-                app.name === currentApp && /* @__PURE__ */ jsx(Check, { className: "size-4 shrink-0 opacity-70" })
-              ]
-            },
-            app.name
-          ))
-        ]
+        children: apps.map((app) => /* @__PURE__ */ jsxs(
+          DropdownMenuItem,
+          {
+            onSelect: () => handleSelect(app.url),
+            className: "gap-2",
+            children: [
+              /* @__PURE__ */ jsx(AppIcon, { icon: app.icon, color: app.color }),
+              /* @__PURE__ */ jsx("span", { className: "flex-1", children: app.name }),
+              app.name === currentApp && /* @__PURE__ */ jsx(Check, { className: "size-4 shrink-0 opacity-70" })
+            ]
+          },
+          app.name
+        ))
       }
     )
   ] }) }) });

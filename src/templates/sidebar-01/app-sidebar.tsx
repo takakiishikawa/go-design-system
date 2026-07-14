@@ -6,9 +6,8 @@ import {
   ChevronsUpDown,
   AppWindow,
   Languages,
-  JapaneseYen,
+  PiggyBank,
   ChefHat,
-  Zap,
   Compass,
 } from "lucide-react";
 
@@ -16,8 +15,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -90,16 +87,10 @@ export const GO_APPS: AppInfo[] = [
     icon: Languages,
   },
   {
-    name: "KenyakuGo",
+    name: "PiggyBank",
     url: "https://kenyaku-go.vercel.app",
-    color: "#047857",
-    icon: JapaneseYen,
-  },
-  {
-    name: "TaskGo",
-    url: "https://taskgo-dun.vercel.app",
-    color: "#5E6AD2",
-    icon: Zap,
+    color: "#BE5B85",
+    icon: PiggyBank,
   },
   {
     name: "CookGo",
@@ -181,10 +172,6 @@ export function AppSwitcher({
             side={placement === "bottom" ? "bottom" : "top"}
             sideOffset={4}
           >
-            <DropdownMenuLabel className="text-xs text-muted-foreground">
-              Goシリーズ
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
             {apps.map((app) => (
               <DropdownMenuItem
                 key={app.name}

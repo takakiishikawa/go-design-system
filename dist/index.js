@@ -7642,16 +7642,10 @@ var GO_APPS = [
     icon: lucideReact.Languages
   },
   {
-    name: "KenyakuGo",
+    name: "PiggyBank",
     url: "https://kenyaku-go.vercel.app",
-    color: "#047857",
-    icon: lucideReact.JapaneseYen
-  },
-  {
-    name: "TaskGo",
-    url: "https://taskgo-dun.vercel.app",
-    color: "#5E6AD2",
-    icon: lucideReact.Zap
+    color: "#BE5B85",
+    icon: lucideReact.PiggyBank
   },
   {
     name: "CookGo",
@@ -7708,30 +7702,26 @@ function AppSwitcher({
         ]
       }
     ) }),
-    /* @__PURE__ */ jsxRuntime.jsxs(
+    /* @__PURE__ */ jsxRuntime.jsx(
       DropdownMenuContent,
       {
         className: "w-[var(--radix-dropdown-menu-trigger-width)] min-w-52",
         align: "start",
         side: placement === "bottom" ? "bottom" : "top",
         sideOffset: 4,
-        children: [
-          /* @__PURE__ */ jsxRuntime.jsx(DropdownMenuLabel, { className: "text-xs text-muted-foreground", children: "Go\u30B7\u30EA\u30FC\u30BA" }),
-          /* @__PURE__ */ jsxRuntime.jsx(DropdownMenuSeparator, {}),
-          apps.map((app) => /* @__PURE__ */ jsxRuntime.jsxs(
-            DropdownMenuItem,
-            {
-              onSelect: () => handleSelect(app.url),
-              className: "gap-2",
-              children: [
-                /* @__PURE__ */ jsxRuntime.jsx(AppIcon, { icon: app.icon, color: app.color }),
-                /* @__PURE__ */ jsxRuntime.jsx("span", { className: "flex-1", children: app.name }),
-                app.name === currentApp && /* @__PURE__ */ jsxRuntime.jsx(lucideReact.Check, { className: "size-4 shrink-0 opacity-70" })
-              ]
-            },
-            app.name
-          ))
-        ]
+        children: apps.map((app) => /* @__PURE__ */ jsxRuntime.jsxs(
+          DropdownMenuItem,
+          {
+            onSelect: () => handleSelect(app.url),
+            className: "gap-2",
+            children: [
+              /* @__PURE__ */ jsxRuntime.jsx(AppIcon, { icon: app.icon, color: app.color }),
+              /* @__PURE__ */ jsxRuntime.jsx("span", { className: "flex-1", children: app.name }),
+              app.name === currentApp && /* @__PURE__ */ jsxRuntime.jsx(lucideReact.Check, { className: "size-4 shrink-0 opacity-70" })
+            ]
+          },
+          app.name
+        ))
       }
     )
   ] }) }) });
