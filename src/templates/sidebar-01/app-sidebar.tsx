@@ -5,9 +5,7 @@ import {
   Check,
   ChevronsUpDown,
   AppWindow,
-  Languages,
   PiggyBank,
-  ChefHat,
   Compass,
 } from "lucide-react";
 
@@ -75,16 +73,73 @@ export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
 }
 
 // ---------------------------------------------------------------------------
+// ブランドアイコン — 各プロダクト自身の CSS 変数(--color-primary 等)に依存する
+// コンポーネントは他アプリの switcher に埋め込むと色が壊れるため、AppIcon が渡す
+// style={{color}} を currentColor 経由で受け取れる portable な実装にする
+// ---------------------------------------------------------------------------
+
+/** Fluent (旧 NativeGo) のロゴマーク: 3つの円が横並び */
+function FluentDots({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className={className}
+      style={style}
+      fill="currentColor"
+      aria-hidden
+    >
+      <circle cx="3" cy="8" r="2" />
+      <circle cx="8" cy="8" r="2.6" />
+      <circle cx="13" cy="8" r="2" />
+    </svg>
+  );
+}
+
+/** HomeCook (旧 CookGo) のロゴマーク: シェフハット */
+function ChefHatMark({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+      aria-hidden
+    >
+      <path d="M8 21h8" />
+      <path d="M8 21v-5" />
+      <path d="M16 21v-5" />
+      <path d="M18 10.5a4 4 0 0 0-3-6.4A3.5 3.5 0 0 0 8.7 3a3.5 3.5 0 0 0-3 5.3A4 4 0 0 0 6 16h12a4 4 0 0 0 0-5.5Z" />
+    </svg>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // GO_APPS — Goシリーズ全プロダクト共通の app switcher エントリ
 //   各プロダクトの sidebar から `apps={GO_APPS}` で渡す
 // ---------------------------------------------------------------------------
 
 export const GO_APPS: AppInfo[] = [
   {
-    name: "NativeGo",
+    name: "Fluent",
     url: "https://native-go.vercel.app",
-    color: "#0052CC",
-    icon: Languages,
+    color: "oklch(52% 0.19 290)",
+    icon: FluentDots,
   },
   {
     name: "PiggyBank",
@@ -93,10 +148,10 @@ export const GO_APPS: AppInfo[] = [
     icon: PiggyBank,
   },
   {
-    name: "CookGo",
+    name: "HomeCook",
     url: "https://cook-go-lovat.vercel.app",
-    color: "#16A34A",
-    icon: ChefHat,
+    color: "oklch(56% 0.15 35)",
+    icon: ChefHatMark,
   },
   {
     name: "CultureGo",

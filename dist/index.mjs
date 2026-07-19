@@ -5,7 +5,7 @@ import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
 import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
 import * as SelectPrimitive from '@radix-ui/react-select';
-import { ChevronDown, ChevronUp, Check, Circle, X, PanelLeft, ChevronRight, Search, Minus, Plus, Languages, PiggyBank, ChefHat, Compass, MoreHorizontal, ChevronLeft, ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon, GripVertical, Loader2, CalendarIcon, Upload, FileVideo, TrendingUp, TrendingDown, ChevronsUpDown, LogOut, SearchIcon, ChevronsLeftIcon, ChevronsRightIcon, ArrowRight, AlertCircle, AlertTriangle, CheckCircle2, Info, AppWindow, CheckIcon, XIcon, ArrowRightIcon, ArrowDownIcon, TrendingUpIcon, TrendingDownIcon, MinusIcon } from 'lucide-react';
+import { ChevronDown, ChevronUp, Check, Circle, X, PanelLeft, ChevronRight, Search, Minus, Plus, PiggyBank, Compass, MoreHorizontal, ChevronLeft, ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon, GripVertical, Loader2, CalendarIcon, Upload, FileVideo, TrendingUp, TrendingDown, ChevronsUpDown, LogOut, SearchIcon, ChevronsLeftIcon, ChevronsRightIcon, ArrowRight, AlertCircle, AlertTriangle, CheckCircle2, Info, AppWindow, CheckIcon, XIcon, ArrowRightIcon, ArrowDownIcon, TrendingUpIcon, TrendingDownIcon, MinusIcon } from 'lucide-react';
 export { FileImage, FileVideo } from 'lucide-react';
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
@@ -7590,12 +7590,57 @@ function DragHandle({ className, ...props }) {
     }
   );
 }
+function FluentDots({
+  className,
+  style
+}) {
+  return /* @__PURE__ */ jsxs(
+    "svg",
+    {
+      viewBox: "0 0 16 16",
+      className,
+      style,
+      fill: "currentColor",
+      "aria-hidden": true,
+      children: [
+        /* @__PURE__ */ jsx("circle", { cx: "3", cy: "8", r: "2" }),
+        /* @__PURE__ */ jsx("circle", { cx: "8", cy: "8", r: "2.6" }),
+        /* @__PURE__ */ jsx("circle", { cx: "13", cy: "8", r: "2" })
+      ]
+    }
+  );
+}
+function ChefHatMark({
+  className,
+  style
+}) {
+  return /* @__PURE__ */ jsxs(
+    "svg",
+    {
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: 2,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      className,
+      style,
+      "aria-hidden": true,
+      children: [
+        /* @__PURE__ */ jsx("path", { d: "M8 21h8" }),
+        /* @__PURE__ */ jsx("path", { d: "M8 21v-5" }),
+        /* @__PURE__ */ jsx("path", { d: "M16 21v-5" }),
+        /* @__PURE__ */ jsx("path", { d: "M18 10.5a4 4 0 0 0-3-6.4A3.5 3.5 0 0 0 8.7 3a3.5 3.5 0 0 0-3 5.3A4 4 0 0 0 6 16h12a4 4 0 0 0 0-5.5Z" })
+      ]
+    }
+  );
+}
 var GO_APPS = [
   {
-    name: "NativeGo",
+    name: "Fluent",
     url: "https://native-go.vercel.app",
-    color: "#0052CC",
-    icon: Languages
+    color: "oklch(52% 0.19 290)",
+    icon: FluentDots
   },
   {
     name: "PiggyBank",
@@ -7604,10 +7649,10 @@ var GO_APPS = [
     icon: PiggyBank
   },
   {
-    name: "CookGo",
+    name: "HomeCook",
     url: "https://cook-go-lovat.vercel.app",
-    color: "#16A34A",
-    icon: ChefHat
+    color: "oklch(56% 0.15 35)",
+    icon: ChefHatMark
   },
   {
     name: "CultureGo",
