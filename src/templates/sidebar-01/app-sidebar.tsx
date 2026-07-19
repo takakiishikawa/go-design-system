@@ -137,19 +137,19 @@ function ChefHatMark({
 export const GO_APPS: AppInfo[] = [
   {
     name: "Fluent",
-    url: "https://native-go.vercel.app",
+    url: "https://fluent-hcmc.vercel.app",
     color: "oklch(52% 0.19 290)",
     icon: FluentDots,
   },
   {
     name: "PiggyBank",
-    url: "https://kenyaku-go.vercel.app",
+    url: "https://piggy-bank-hcmc.vercel.app",
     color: "#BE5B85",
     icon: PiggyBank,
   },
   {
     name: "HomeCook",
-    url: "https://cook-go-lovat.vercel.app",
+    url: "https://home-cook-lovat.vercel.app",
     color: "oklch(56% 0.15 35)",
     icon: ChefHatMark,
   },
