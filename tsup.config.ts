@@ -18,6 +18,8 @@ export default defineConfig({
     "@dnd-kit/sortable",
     "@dnd-kit/utilities",
     "react-dropzone",
+    "clsx",
+    "tailwind-merge",
   ],
   treeshake: true,
 });
