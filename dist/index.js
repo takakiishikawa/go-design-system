@@ -2393,14 +2393,23 @@ var Toaster = ({ ...props }) => {
     }
   );
 };
-var Table = React19__namespace.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsxRuntime.jsx("div", { className: "relative w-full overflow-auto", children: /* @__PURE__ */ jsxRuntime.jsx(
-  "table",
-  {
-    ref,
-    className: cn("w-full caption-bottom text-sm", className),
-    ...props
-  }
-) }));
+var Table = React19__namespace.forwardRef(
+  ({ className, containerClassName, containerStyle, ...props }, ref) => /* @__PURE__ */ jsxRuntime.jsx(
+    "div",
+    {
+      className: cn("relative w-full overflow-auto", containerClassName),
+      style: containerStyle,
+      children: /* @__PURE__ */ jsxRuntime.jsx(
+        "table",
+        {
+          ref,
+          className: cn("w-full caption-bottom text-sm", className),
+          ...props
+        }
+      )
+    }
+  )
+);
 Table.displayName = "Table";
 var TableHeader = React19__namespace.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsxRuntime.jsx(
   "thead",
@@ -4954,7 +4963,8 @@ function DataTable({
   pageSize = 10,
   pageSizeOptions = [10, 20, 50],
   emptyMessage = "\u30C7\u30FC\u30BF\u304C\u3042\u308A\u307E\u305B\u3093",
-  onRowClick
+  onRowClick,
+  maxBodyHeight
 }) {
   const [sorting, setSorting] = React19__namespace.useState([]);
   const [columnFilters, setColumnFilters] = React19__namespace.useState(
@@ -4996,32 +5006,38 @@ function DataTable({
         }
       )
     ] }),
-    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "overflow-hidden rounded-lg border border-border", children: /* @__PURE__ */ jsxRuntime.jsxs(Table, { children: [
-      /* @__PURE__ */ jsxRuntime.jsx(TableHeader, { className: "sticky top-0 z-10 bg-muted", children: table.getHeaderGroups().map((headerGroup) => /* @__PURE__ */ jsxRuntime.jsx(TableRow, { children: headerGroup.headers.map((header) => /* @__PURE__ */ jsxRuntime.jsx(TableHead, { colSpan: header.colSpan, children: header.isPlaceholder ? null : reactTable.flexRender(
-        header.column.columnDef.header,
-        header.getContext()
-      ) }, header.id)) }, headerGroup.id)) }),
-      /* @__PURE__ */ jsxRuntime.jsx(TableBody, { children: table.getRowModel().rows.length > 0 ? table.getRowModel().rows.map((row) => /* @__PURE__ */ jsxRuntime.jsx(
-        TableRow,
-        {
-          "data-state": row.getIsSelected() ? "selected" : void 0,
-          onClick: onRowClick ? () => onRowClick(row.original) : void 0,
-          className: onRowClick ? "cursor-pointer hover:bg-muted/50 active:bg-muted transition-colors" : void 0,
-          children: row.getVisibleCells().map((cell) => /* @__PURE__ */ jsxRuntime.jsx(TableCell, { children: reactTable.flexRender(
-            cell.column.columnDef.cell,
-            cell.getContext()
-          ) }, cell.id))
-        },
-        row.id
-      )) : /* @__PURE__ */ jsxRuntime.jsx(TableRow, { children: /* @__PURE__ */ jsxRuntime.jsx(
-        TableCell,
-        {
-          colSpan: columns.length,
-          className: "h-24 text-center text-muted-foreground",
-          children: emptyMessage
-        }
-      ) }) })
-    ] }) }),
+    /* @__PURE__ */ jsxRuntime.jsx("div", { className: "overflow-hidden rounded-lg border border-border", children: /* @__PURE__ */ jsxRuntime.jsxs(
+      Table,
+      {
+        containerStyle: maxBodyHeight ? { maxHeight: maxBodyHeight } : void 0,
+        children: [
+          /* @__PURE__ */ jsxRuntime.jsx(TableHeader, { className: "sticky top-0 z-10 bg-muted", children: table.getHeaderGroups().map((headerGroup) => /* @__PURE__ */ jsxRuntime.jsx(TableRow, { children: headerGroup.headers.map((header) => /* @__PURE__ */ jsxRuntime.jsx(TableHead, { colSpan: header.colSpan, children: header.isPlaceholder ? null : reactTable.flexRender(
+            header.column.columnDef.header,
+            header.getContext()
+          ) }, header.id)) }, headerGroup.id)) }),
+          /* @__PURE__ */ jsxRuntime.jsx(TableBody, { children: table.getRowModel().rows.length > 0 ? table.getRowModel().rows.map((row) => /* @__PURE__ */ jsxRuntime.jsx(
+            TableRow,
+            {
+              "data-state": row.getIsSelected() ? "selected" : void 0,
+              onClick: onRowClick ? () => onRowClick(row.original) : void 0,
+              className: onRowClick ? "cursor-pointer hover:bg-muted/50 active:bg-muted transition-colors" : void 0,
+              children: row.getVisibleCells().map((cell) => /* @__PURE__ */ jsxRuntime.jsx(TableCell, { children: reactTable.flexRender(
+                cell.column.columnDef.cell,
+                cell.getContext()
+              ) }, cell.id))
+            },
+            row.id
+          )) : /* @__PURE__ */ jsxRuntime.jsx(TableRow, { children: /* @__PURE__ */ jsxRuntime.jsx(
+            TableCell,
+            {
+              colSpan: columns.length,
+              className: "h-24 text-center text-muted-foreground",
+              children: emptyMessage
+            }
+          ) }) })
+        ]
+      }
+    ) }),
     /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "flex items-center justify-between gap-4 text-sm", children: [
       /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "text-muted-foreground hidden lg:block", children: [
         table.getFilteredRowModel().rows.length,

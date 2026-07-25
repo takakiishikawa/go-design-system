@@ -52,6 +52,12 @@ export interface DataTableProps<TData> {
   emptyMessage?: string;
   /** 行クリック時のコールバック。指定すると行が cursor-pointer になる */
   onRowClick?: (row: TData) => void;
+  /**
+   * テーブル本体の最大高さ（例: "70vh", "480px"）。指定すると、その高さを超える分は
+   * テーブル自身が内部スクロールするようになり、ヘッダー行が常に上部に固定表示される。
+   * 省略時は高さ制限なし（従来どおり）。
+   */
+  maxBodyHeight?: string;
 }
 
 export function DataTable<TData>({
@@ -62,6 +68,7 @@ export function DataTable<TData>({
   pageSizeOptions = [10, 20, 50],
   emptyMessage = "データがありません",
   onRowClick,
+  maxBodyHeight,
 }: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
@@ -122,7 +129,9 @@ export function DataTable<TData>({
 
       {/* テーブル */}
       <div className="overflow-hidden rounded-lg border border-border">
-        <Table>
+        <Table
+          containerStyle={maxBodyHeight ? { maxHeight: maxBodyHeight } : undefined}
+        >
           <TableHeader className="sticky top-0 z-10 bg-muted">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>

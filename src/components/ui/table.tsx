@@ -2,18 +2,34 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-const Table = React.forwardRef<
-  HTMLTableElement,
-  React.HTMLAttributes<HTMLTableElement>
->(({ className, ...props }, ref) => (
-  <div className="relative w-full overflow-auto">
-    <table
-      ref={ref}
-      className={cn("w-full caption-bottom text-sm", className)}
-      {...props}
-    />
-  </div>
-));
+export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
+  /**
+   * テーブルを囲むスクロールコンテナ（横スクロール用に overflow-auto が既定でかかっている）
+   * に追加するクラス。
+   */
+  containerClassName?: string;
+  /**
+   * スクロールコンテナに適用する inline style。maxHeight を指定すると、そのコンテナ
+   * 自身が縦スクロールするようになり、sticky なヘッダー（TableHeader の sticky top-0）
+   * がそのコンテナ内で正しく機能する。省略時は現状どおり高さ制限なし。
+   */
+  containerStyle?: React.CSSProperties;
+}
+
+const Table = React.forwardRef<HTMLTableElement, TableProps>(
+  ({ className, containerClassName, containerStyle, ...props }, ref) => (
+    <div
+      className={cn("relative w-full overflow-auto", containerClassName)}
+      style={containerStyle}
+    >
+      <table
+        ref={ref}
+        className={cn("w-full caption-bottom text-sm", className)}
+        {...props}
+      />
+    </div>
+  ),
+);
 Table.displayName = "Table";
 
 const TableHeader = React.forwardRef<
