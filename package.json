@@ -52,7 +52,7 @@
     "class-variance-authority": "^0.7.1",
     "date-fns": "^4.1.0",
     "lucide-react": "^1.14.0",
-    "postcss": "^8.5.12",
+    "postcss": "^8.5.25",
     "react-dropzone": "^15.0.0",
     "react-hook-form": "^7.74.0",
     "recharts": "^3.8.1",
